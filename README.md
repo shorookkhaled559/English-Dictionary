@@ -8,7 +8,7 @@ It’s designed with **Tailwind CSS** for a clean, modern, and fully responsive 
 ## Live Demo
 
 You can view the live version of the project here:  
-[Live Demo Link]()
+[Live Demo Link](https://shorookkhaled559.github.io/English-Dictionary/)
 
 ---
 

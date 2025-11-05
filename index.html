@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Dictionary</title>
+    <link href="css/style.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen py-8 px-4">
+    <div class="max-w-2xl mx-auto">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-slate-800 mb-2">
+              <i class="fa-solid fa-spell-check"></i> 
+              English Dictionary
+            </h1>
+            <p class="text-slate-600">Search for any English word to find its meaning</p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <div class="flex gap-2">
+                <input 
+                    type="text" 
+                    id="wordInput" 
+                    placeholder="Type a word here..."
+                    class="flex-1 px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                    autocomplete="off"
+                />
+                
+                <button 
+                    id="searchBtn"
+                    class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition"
+                >
+                    Search
+                </button>
+            </div>
+        </div>
+        
+        <div id="loading" class="text-center text-slate-500 hidden">
+            <i class="fas fa-spinner fa-spin text-2xl mb-2"></i>
+            <p>Searching for the word...</p>
+        </div>
+        
+        <div id="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg hidden mb-8">
+            <i class="fas fa-exclamation-circle mr-2"></i>
+            <span id="errorMessage"></span>
+        </div>
+        
+        <div id="results" class="hidden space-y-6">
+            
+            <div class="bg-white rounded-lg shadow-lg p-6 fade-in">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <h2 id="wordTitle" class="text-4xl font-bold text-slate-800 mb-2"></h2>
+                        <p id="phonetics" class="text-lg text-blue-500"></p>
+                    </div>
+                    
+                    <button 
+                        id="audioBtn" 
+                        class="bg-blue-100 hover:bg-blue-200 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center transition"
+                        title="Play pronunciation"
+                    >
+                        <i class="fas fa-volume-up text-xl"></i>
+                    </button>
+                </div>
+                
+                <audio id="audioPlayer"></audio>
+            </div>
+            
+            <div id="meaningsContainer" class="space-y-4"></div>
+            
+            <div id="sourceContainer" class="bg-white rounded-lg shadow-lg p-6 hidden">
+                <h3 class="font-semibold text-slate-700 mb-3">Source:</h3>
+                <ul id="sources" class="space-y-2"></ul>
+            </div>
+        </div>
+    </div>
+    
+      <script src="js/script.js"></script>
+</body>
+</html>
